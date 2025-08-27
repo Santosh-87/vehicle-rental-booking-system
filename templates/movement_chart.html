@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load dict_extras %}
+{% block content %}
+
+<h1 class="text-2xl font-semibold mb-4">
+  Daily Movement Chart — {{ chart_date }}
+</h1>
+
+<div class="overflow-x-auto bg-white border rounded-2xl shadow">
+  <table class="min-w-full border-collapse">
+    <thead>
+      <tr>
+        {% for key, label in columns.items %}
+        <th class="px-3 py-2 text-left">{{ label }}</th>
+        {% endfor %}
+        <th class="px-3 py-2 text-left">Priority</th>
+        <th class="px-3 py-2 text-center">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if rows %}
+        {# Pending first #}
+        {% for b in rows %}
+          {% if not b.processed %}
+            <tr class="border-t">
+              {% for key, label in columns.items %}
+              <td class="px-3 py-2">{{ b|get_item:key }}</td>
+              {% endfor %}
+
+              <td class="px-3 py-2">
+                <form method="post" action="{% url 'update_priority' chart_date=chart_date %}" class="flex items-center gap-2">
+                  {% csrf_token %}
+                  <input type="hidden" name="sn" value="{{ b.sn }}">
+                  <input type="number" name="priority" value="{{ b.priority|default:5 }}" min="1" class="w-16 border rounded px-1 py-0.5">
+                  <button type="submit" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 text-sm">
+                    Save
+                  </button>
+                </form>
+              </td>
+
+              <td class="px-3 py-2 text-center font-medium">⏳ Pending</td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+
+        {# Processed after #}
+        {% for b in rows %}
+          {% if b.processed %}
+            <tr class="border-t bg-green-50">
+              {% for key, label in columns.items %}
+              <td class="px-3 py-2">{{ b|get_item:key }}</td>
+              {% endfor %}
+              <td class="px-3 py-2">{{ b.priority|default:"-" }}</td>
+              <td class="px-3 py-2 text-center font-medium">✅ Processed</td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="{{ columns|length|add:2 }}" class="text-center py-3 text-gray-500">
+            No bookings yet
+          </td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-6 flex flex-wrap gap-3">
+  <!-- Queue -->
+  <a href="{% url 'process_next' chart_date=chart_date %}"
+     class="px-4 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition">
+     ▶️ Process Next Booking (Queue)
+  </a>
+
+  <!-- Priority Queue -->
+  <a href="{% url 'process_next_priority' chart_date=chart_date %}"
+     class="px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700 transition">
+     ⭐ Process Highest Priority Booking
+  </a>
+
+  <!-- Stack (Undo) -->
+  <a href="{% url 'undo_last' chart_date=chart_date %}"
+     class="px-4 py-2 rounded bg-slate-700 text-white hover:bg-slate-800 transition">
+     🔙 Undo Last Booking (Stack)
+  </a>
+
+  <!-- Add Booking -->
+  <a href="{% url 'add_booking' chart_date=chart_date %}"
+     class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 transition">
+     ➕ Add New Booking
+  </a>
+</div>
+
+
+{% endblock %}

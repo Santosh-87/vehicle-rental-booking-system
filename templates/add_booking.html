@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6">
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Add New Booking</h1>
+    <p class="text-gray-600">Fill in the details below to create a new booking entry</p>
+  </div>
+
+  <form method="post" class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+    {% csrf_token %}
+    
+    <!-- Header Section -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 border-b border-gray-200">
+      <h2 class="text-lg font-semibold text-gray-800">Booking Information</h2>
+    </div>
+    
+    <!-- Form Fields -->
+    <div class="p-6 space-y-6">
+      <!-- Basic Information Row -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-2">
+          <label for="id_sn" class="block text-sm font-semibold text-gray-700">
+            Serial Number
+            <span class="text-gray-400 font-normal">(optional)</span>
+          </label>
+          <input 
+            type="text" 
+            name="sn" 
+            id="id_sn"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+            placeholder="Enter S.N."
+          />
+        </div>
+        
+        <div class="space-y-2">
+          <label for="id_date" class="block text-sm font-semibold text-gray-700">
+            Date <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="date" 
+            name="date" 
+            id="id_date"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+          />
+        </div>
+        
+        <div class="space-y-2">
+          <label for="id_time" class="block text-sm font-semibold text-gray-700">
+            Time <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="time" 
+            name="time" 
+            id="id_time"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+          />
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="space-y-2">
+        <label for="id_description" class="block text-sm font-semibold text-gray-700">
+          Description <span class="text-red-500">*</span>
+        </label>
+        <textarea 
+          name="description" 
+          id="id_description"
+          rows="3"
+          required
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white resize-vertical"
+          placeholder="Enter booking description..."
+        ></textarea>
+      </div>
+
+      <!-- Guest and Location Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label for="id_pax" class="block text-sm font-semibold text-gray-700">
+            Number of Guests (Pax) <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="number" 
+            name="pax" 
+            id="id_pax"
+            min="1"
+            required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+            placeholder="e.g., 2"
+          />
+        </div>
+        
+        <div class="space-y-2">
+          <label for="id_hotel" class="block text-sm font-semibold text-gray-700">
+            Hotel
+          </label>
+          <input 
+            type="text" 
+            name="hotel" 
+            id="id_hotel"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+            placeholder="Enter hotel name"
+          />
+        </div>
+      </div>
+
+      <!-- Agent and Vehicle Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label for="id_agent" class="block text-sm font-semibold text-gray-700">
+            Agent
+          </label>
+          <input 
+            type="text" 
+            name="agent" 
+            id="id_agent"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+            placeholder="Enter agent name"
+          />
+        </div>
+        
+        <div class="space-y-2">
+          <label for="id_vehicle_details" class="block text-sm font-semibold text-gray-700">
+            Vehicle Details
+          </label>
+          <input 
+            type="text" 
+            name="vehicle_details" 
+            id="id_vehicle_details"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white"
+            placeholder="e.g., Toyota Hiace, License: BA-XX-XXXX"
+          />
+        </div>
+      </div>
+
+      <!-- Financial Information -->
+      <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"/>
+          </svg>
+          Payment Information
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label for="id_bill_amount" class="block text-sm font-semibold text-gray-700">
+              Bill Amount
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-3 text-gray-500">₹</span>
+              <input 
+                type="number" 
+                name="bill_amount" 
+                id="id_bill_amount"
+                step="0.01"
+                min="0"
+                class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-white"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+          
+          <div class="space-y-2">
+            <label for="id_net_payment" class="block text-sm font-semibold text-gray-700">
+              Net Payment
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-3 text-gray-500">₹</span>
+              <input 
+                type="number" 
+                name="net_payment" 
+                id="id_net_payment"
+                step="0.01"
+                min="0"
+                class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-white"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remarks -->
+      <div class="space-y-2">
+        <label for="id_remarks" class="block text-sm font-semibold text-gray-700">
+          Remarks
+        </label>
+        <textarea 
+          name="remarks" 
+          id="id_remarks"
+          rows="2"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 focus:bg-white resize-vertical"
+          placeholder="Any additional notes or remarks..."
+        ></textarea>
+      </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex flex-col sm:flex-row gap-3 sm:justify-end">
+      <a
+        href="{% url 'movement_chart_today' %}"
+        class="inline-flex justify-center items-center px-6 py-3 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200"
+      >
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+        Cancel
+      </a>
+      <button
+        type="submit"
+        class="inline-flex justify-center items-center px-6 py-3 border border-transparent rounded-lg text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm transition-all duration-200 transform hover:scale-105"
+      >
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        Save Booking
+      </button>
+    </div>
+  </form>
+</div>
+
+<style>
+/* Additional custom styles for better form experience */
+.form-field:focus-within {
+  transform: translateY(-1px);
+}
+
+/* Smooth transitions for all interactive elements */
+input, textarea, button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Enhanced focus states */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Better hover states for buttons */
+button:hover, a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+// Add some interactive enhancements
+document.addEventListener('DOMContentLoaded', function() {
+  // Auto-calculate net payment when bill amount changes (if needed)
+  const billAmount = document.getElementById('id_bill_amount');
+  const netPayment = document.getElementById('id_net_payment');
+  
+  if (billAmount && netPayment) {
+    billAmount.addEventListener('input', function() {
+      // You can add calculation logic here if needed
+      // For now, it just mirrors the bill amount
+      if (netPayment.value === '' || netPayment.value === '0') {
+        netPayment.value = this.value;
+      }
+    });
+  }
+  
+  // Set default date to today
+  const dateField = document.getElementById('id_date');
+  if (dateField && !dateField.value) {
+    const today = new Date().toISOString().split('T')[0];
+    dateField.value = today;
+  }
+  
+  // Form validation feedback
+  const form = document.querySelector('form');
+  form.addEventListener('submit', function(e) {
+    const requiredFields = form.querySelectorAll('[required]');
+    let isValid = true;
+    
+    requiredFields.forEach(field => {
+      if (!field.value.trim()) {
+        field.classList.add('border-red-500', 'bg-red-50');
+        field.classList.remove('border-gray-300');
+        isValid = false;
+      } else {
+        field.classList.remove('border-red-500', 'bg-red-50');
+        field.classList.add('border-gray-300');
+      }
+    });
+    
+    if (!isValid) {
+      e.preventDefault();
+      // Scroll to first error field
+      const firstError = form.querySelector('.border-red-500');
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstError.focus();
+      }
+    }
+  });
+  
+  // Clear error styling on input
+  const inputs = form.querySelectorAll('input, textarea');
+  inputs.forEach(input => {
+    input.addEventListener('input', function() {
+      if (this.classList.contains('border-red-500')) {
+        this.classList.remove('border-red-500', 'bg-red-50');
+        this.classList.add('border-gray-300');
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

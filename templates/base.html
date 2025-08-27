@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vehicle Rental Booking Movement Chart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+
+    <nav class="bg-white shadow sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        
+        <!-- Left: Company name + navigation -->
+        <div class="flex items-center gap-6">
+          <!-- Company name / brand -->
+          <span class="text-xl font-bold text-slate-900">🚗 Vehicle Rental</span>
+
+          <!-- Navigation links -->
+          <a href="{% url 'movement_chart_today' %}" 
+             class="px-3 py-1 rounded hover:bg-gray-200 transition">
+            Movement Chart
+          </a>
+          <a href="{% url 'all_bookings' %}" 
+             class="px-3 py-1 rounded hover:bg-gray-200 transition">
+            All Bookings
+          </a>
+
+          <!-- Date selector -->
+          <form action="{% url 'goto_date' %}" method="post" class="flex items-center gap-2">
+            {% csrf_token %}
+            <input type="date" name="chart_date" class="border rounded px-2 py-1" />
+            <button class="px-3 py-1 rounded bg-slate-900 text-white">Go</button>
+          </form>
+        </div>
+
+        <!-- Right: Add Booking -->
+        <div>
+          {% if chart_date %}
+            <a href="{% url 'add_booking' chart_date=chart_date %}"
+               class="px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 transition">
+               + Add Booking
+            </a>
+          {% endif %}
+        </div>
+
+      </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4">
+      {% block content %}{% endblock %}
+    </main>
+
+  </body>
+</html>
